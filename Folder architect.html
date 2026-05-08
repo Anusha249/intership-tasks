@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Folder Architect - Data Retrieval</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin: 10px auto;
+      width: 250px;
+      padding: 10px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>User Data</h2>
+    <button onclick="loadData()">Load Users</button>
+    <ul id="userList"></ul>
+  </div>
+
+  <script>
+    function loadData() {
+      fetch('data/users.json')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Failed to load data");
+          }
+          return response.json();
+        })
+        .then(data => {
+          const userList = document.getElementById("userList");
+          userList.innerHTML = "";
+
+          data.forEach(user => {
+            const li = document.createElement("li");
+            li.textContent = user.name + " (" + user.email + ")";
+            userList.appendChild(li);
+          });
+        })
+        .catch(error => {
+          alert("Error: " + error.message);
+        });
+    }
+  </script>
+
+</body>
+</html>

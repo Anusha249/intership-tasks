@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Listing UI</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      padding:20px;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .filter-section{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+    }
+
+    select{
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      font-size:16px;
+    }
+
+    .product-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+      gap:20px;
+    }
+
+    .product-card{
+      background:#fff;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .product-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .product-details{
+      padding:15px;
+    }
+
+    .product-title{
+      font-size:18px;
+      margin-bottom:10px;
+      color:#222;
+    }
+
+    .product-category{
+      color:#777;
+      margin-bottom:8px;
+    }
+
+    .product-price{
+      font-size:20px;
+      color:#28a745;
+      font-weight:bold;
+      margin-bottom:12px;
+    }
+
+    .buy-btn{
+      width:100%;
+      padding:10px;
+      border:none;
+      background:#007bff;
+      color:white;
+      font-size:16px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .buy-btn:hover{
+      background:#0056b3;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Product Listing UI</h1>
+
+  <div class="filter-section">
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Fashion">Fashion</option>
+      <option value="Footwear">Footwear</option>
+    </select>
+
+    <select id="priceFilter">
+      <option value="all">All Prices</option>
+      <option value="low">Below ₹1000</option>
+      <option value="mid">₹1000 - ₹3000</option>
+      <option value="high">Above ₹3000</option>
+    </select>
+  </div>
+
+  <div class="product-container" id="productContainer"></div>
+
+  <script>
+    const products = [
+      {
+        name: "Smart Watch",
+        category: "Electronics",
+        price: 2499,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30"
+      },
+      {
+        name: "Wireless Headphones",
+        category: "Electronics",
+        price: 3999,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+      },
+      {
+        name: "Casual T-Shirt",
+        category: "Fashion",
+        price: 799,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+      },
+      {
+        name: "Running Shoes",
+        category: "Footwear",
+        price: 2999,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+      },
+      {
+        name: "Jeans",
+        category: "Fashion",
+        price: 1499,
+        image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246"
+      },
+      {
+        name: "Sneakers",
+        category: "Footwear",
+        price: 999,
+        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772"
+      }
+    ];
+
+    const productContainer = document.getElementById("productContainer");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const priceFilter = document.getElementById("priceFilter");
+
+    function displayProducts(filteredProducts) {
+      productContainer.innerHTML = "";
+
+      filteredProducts.forEach(product => {
+        const card = document.createElement("div");
+        card.classList.add("product-card");
+
+        card.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <div class="product-details">
+            <h2 class="product-title">${product.name}</h2>
+            <p class="product-category">${product.category}</p>
+            <p class="product-price">₹${product.price}</p>
+            <button class="buy-btn">Buy Now</button>
+          </div>
+        `;
+
+        productContainer.appendChild(card);
+      });
+    }
+
+    function filterProducts() {
+      const selectedCategory = categoryFilter.value;
+      const selectedPrice = priceFilter.value;
+
+      let filtered = products;
+
+      // Category Filter
+      if (selectedCategory !== "all") {
+        filtered = filtered.filter(
+          product => product.category === selectedCategory
+        );
+      }
+
+      // Price Filter
+      if (selectedPrice === "low") {
+        filtered = filtered.filter(product => product.price < 1000);
+      }
+      else if (selectedPrice === "mid") {
+        filtered = filtered.filter(
+          product => product.price >= 1000 && product.price <= 3000
+        );
+      }
+      else if (selectedPrice === "high") {
+        filtered = filtered.filter(product => product.price > 3000);
+      }
+
+      displayProducts(filtered);
+    }
+
+    categoryFilter.addEventListener("change", filterProducts);
+    priceFilter.addEventListener("change", filterProducts);
+
+    displayProducts(products);
+  </script>
+
+</body>
+</html>

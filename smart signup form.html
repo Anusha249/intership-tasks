@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Signup Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    .container {
+      width: 300px;
+      margin: 80px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    small {
+      color: red;
+      font-size: 12px;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h2>Signup Form</h2>
+
+    <form id="signupForm">
+      <!-- Email -->
+      <label>Email</label>
+      <input type="text" id="email" placeholder="Enter your email">
+      <small id="emailError"></small>
+
+      <!-- Password -->
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter your password">
+      <small id="passwordError"></small>
+
+      <!-- Confirm Password -->
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Confirm your password">
+      <small id="confirmError"></small>
+
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("signupForm");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+      let emailError = document.getElementById("emailError");
+      let passwordError = document.getElementById("passwordError");
+      let confirmError = document.getElementById("confirmError");
+
+      // Clear previous errors
+      emailError.textContent = "";
+      passwordError.textContent = "";
+      confirmError.textContent = "";
+
+      let valid = true;
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        emailError.textContent = "Enter a valid email";
+        valid = false;
+      }
+
+      // Password validation
+      let passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+      if (!password.match(passwordPattern)) {
+        passwordError.textContent =
+          "Password must have 6+ chars, 1 uppercase, 1 number, 1 special character";
+        valid = false;
+      }
+
+      // Confirm password
+      if (password !== confirmPassword) {
+        confirmError.textContent = "Passwords do not match";
+        valid = false;
+      }
+
+      // Success
+      if (valid) {
+        alert("Signup successful!");
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

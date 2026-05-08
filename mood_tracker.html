@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mood Tracker</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+margin-top:100px;
+}
+
+h1{
+color:#333;
+}
+
+button{
+margin:10px;
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:green;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0f7a0f;
+}
+</style>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function MoodTracker(){
+
+const [mood, setMood] = React.useState("😊");
+
+return(
+<div>
+<h1>Mood Tracker</h1>
+
+<h2>Your Mood: {mood}</h2>
+
+<button onClick={()=>setMood("😊 Happy")}>Happy</button>
+<button onClick={()=>setMood("😢 Sad")}>Sad</button>
+<button onClick={()=>setMood("😡 Angry")}>Angry</button>
+<button onClick={()=>setMood("😴 Tired")}>Tired</button>
+<button onClick={()=>setMood("🤩 Excited")}>Excited</button>
+
+</div>
+)
+
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<MoodTracker/>);
+
+</script>
+
+</body>
+</html>

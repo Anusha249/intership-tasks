@@ -1,0 +1,44 @@
+1. Component Breakdown: Netflix Website (Homepage)
+
+Netflix utilizes a component-based design allowing for reusable UI elements.
+1.Header (Navbar): Contains Logo, Home, TV Shows, Movies, New & Popular, My List, Search bar, Notification Bell, User Profile Menu.
+2.Billboard (Hero Component): The main spotlight area showing a featured movie/show, description, "Play" button, and "More Info" button.
+3.Movie Row (Card Row): Horizontal scrolling list of movie cards (e.g., "Trending Now", "Continue Watching").
+4.Movie Card (Thumbnail Component): A self-contained visual block with content artwork that expands on hover.
+5.Footer: Links to Social Media, Information, and Help Center.
+
+2. Structure Sketch: Netflix Homepage
+
++-------------------------------------------------------+
+
+|  LOGO  Home  TV Shows  Movies  [Search] [Notify] [User]| <-- Header Component
++-------------------------------------------------------+
+
+|                                                       |
+|                  BILLBOARD AREA                       | <-- Hero Component
+|              (Featured Content Title)                 |
+|                                                       |
+|         [▶ Play]  [ⓘ More Info]                       |
++-------------------------------------------------------+
+
+|  Trending Now                                         |
+|  +-------+ +-------+ +-------+ +-------+ +-------+    |
+|  | Card1 | | Card2 | | Card3 | | Card4 | | Card5 |    | <-- Movie Row
+|  +-------+ +-------+ +-------+ +-------+ +-------+    |
++-------------------------------------------------------+
+
+|  Continue Watching for User                           |
+|  +-------+ +-------+ +-------+ +-------+ +-------+    |
+|  | Card1 | | Card2 | | Card3 | | Card4 | | Card5 |    | <-- Movie Row
+|  +-------+ +-------+ +-------+ +-------+ +-------+    |
++-------------------------------------------------------+
+
+|  FAQ | Help Center | Terms | Privacy | Cookies        | <-- Footer
++-------------------------------------------------------+
+
+3. Key Components Analysis (UX Perspective)
+
+Search Input: A "Search shortcut" allowing users to find content.
+User Menu: Allows switching between profiles.
+Lazy Loading: Images/Rows are loaded only when they enter the viewport.
+Modal Card: On clicking "More Info", a modal component displays detailed information about the selected title.
